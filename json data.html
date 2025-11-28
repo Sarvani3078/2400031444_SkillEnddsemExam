@@ -1,0 +1,43 @@
+import Image from "next/image";
+
+export default function Page() {
+  // JSON object (student information)
+  const student = {
+    name: "John Doe",
+    rollNo: "22A91A0456",
+    department: "Computer Science",
+    image: "/student.jpg"  // place inside public folder
+  };
+
+  return (
+    <div style={{
+      display: "flex",
+      justifyContent: "center",
+      marginTop: "50px"
+    }}>
+      <div style={{
+        width: "320px",
+        padding: "20px",
+        borderRadius: "12px",
+        background: "#fff",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+        textAlign: "center"
+      }}>
+
+        {/* Profile Image */}
+        <Image
+          src={student.image}
+          alt="Student Profile"
+          width={150}
+          height={150}
+          style={{ borderRadius: "50%", marginBottom: "15px" }}
+        />
+
+        {/* Student Details */}
+        <h2 style={{ fontWeight: "bold" }}>{student.name}</h2>
+        <p>Roll Number: {student.rollNo}</p>
+        <p>Department: {student.department}</p>
+      </div>
+    </div>
+  );
+}
